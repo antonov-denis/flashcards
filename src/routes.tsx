@@ -6,33 +6,38 @@ import ManagePage from "./components/ManagePage";
 import ReviewPage from "./components/ReviewPage";
 import ReviewTopicPage from "./components/ReviewTopicPage";
 
-const router = createBrowserRouter([
+const router = createBrowserRouter(
+  [
+    {
+      path: "/",
+      element: <App />,
+      children: [
+        {
+          index: true,
+          element: <Home />,
+        },
+        {
+          path: "/study",
+          element: <FlashcardTrainer />,
+        },
+        {
+          path: "/review",
+          element: <ReviewPage />,
+        },
+        {
+          path: "/review/:topicId",
+          element: <ReviewTopicPage />,
+        },
+        {
+          path: "/manage",
+          element: <ManagePage />,
+        },
+      ],
+    },
+  ],
   {
-    path: "/",
-    element: <App />,
-    children: [
-      {
-        index: true,
-        element: <Home />,
-      },
-      {
-        path: "/study",
-        element: <FlashcardTrainer />,
-      },
-      {
-        path: "/review",
-        element: <ReviewPage />,
-      },
-      {
-        path: "/review/:topicId",
-        element: <ReviewTopicPage />,
-      },
-      {
-        path: "/manage",
-        element: <ManagePage />,
-      },
-    ],
-  },
-]);
+    basename: "/flashcards", // 👈 your GitHub repo name here
+  }
+);
 
 export default router;
